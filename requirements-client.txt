@@ -1,0 +1,6 @@
+prompt-toolkit>=3.0.0
+requests>=2.31.0
+oracledb>=1.4.0
+rich>=13.0.0
+pyinstaller>=5.0.0
+cryptography

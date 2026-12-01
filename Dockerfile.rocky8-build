@@ -1,0 +1,31 @@
+FROM rockylinux:8
+
+# Install Python 3.9 and build tools
+RUN dnf update -y && \
+    dnf groupinstall -y "Development Tools" && \
+    dnf install -y \
+        python39 \
+        python39-devel \
+        python39-pip \
+        openssl-devel \
+        libffi-devel \
+        zlib-devel \
+        sqlite-devel \
+        readline-devel && \
+    ln -sf /usr/bin/python3.9 /usr/local/bin/python3 && \
+    ln -sf /usr/bin/pip3.9 /usr/local/bin/pip3
+
+# Set up working directory
+WORKDIR /build
+
+# Copy requirements and install Python dependencies
+COPY requirements-client.txt .
+RUN python3 -m pip install --upgrade pip && \
+    python3 -m pip install -r requirements-client.txt && \
+    python3 -m pip install pyinstaller
+
+# Copy source files
+COPY copsit.py .
+COPY build_client.py .
+# Default build command (can be overridden)
+CMD ["python3", "build_client.py", "--output-dir", "/output"]

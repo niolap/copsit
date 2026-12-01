@@ -1,0 +1,5 @@
+fastapi>=0.104.0
+uvicorn>=0.24.0
+anthropic>=0.74.1  # Required for structured outputs beta feature (released Nov 19, 2025)
+python-dotenv>=1.0.0
+pydantic>=2.4.0
